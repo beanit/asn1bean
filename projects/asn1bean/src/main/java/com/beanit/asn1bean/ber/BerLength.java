@@ -127,6 +127,10 @@ public class BerLength implements Serializable {
       val |= nextByte << (8 * (lengthLength - i - 1));
     }
 
+    if (val < 0) {
+      throw new IOException("Length is out of bounds");
+    }
+
     return lengthLength + 1;
   }
 
@@ -162,6 +166,10 @@ public class BerLength implements Serializable {
       }
       os.write(nextByte);
       val |= nextByte << (8 * (lengthLength - i - 1));
+    }
+
+    if (val < 0) {
+      throw new IOException("Length is out of bounds");
     }
 
     return lengthLength + 1;
