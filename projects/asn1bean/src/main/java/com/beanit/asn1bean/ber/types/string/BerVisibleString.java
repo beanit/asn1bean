@@ -76,6 +76,10 @@ public class BerVisibleString implements Serializable, BerType {
     BerLength length = new BerLength();
     codeLength += length.decode(is);
 
+    if (length.val < 0) {
+      throw new IOException("Indefinite length is not allowed for BerVisibleString");
+    }
+
     value = new byte[length.val];
 
     if (length.val != 0) {

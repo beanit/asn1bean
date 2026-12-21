@@ -121,6 +121,10 @@ public class BerObjectIdentifier implements Serializable, BerType {
     BerLength length = new BerLength();
     codeLength += length.decode(is);
 
+    if (length.val < 0) {
+      throw new IOException("Indefinite length is not allowed for BerObjectIdentifier");
+    }
+
     if (length.val == 0) {
       value = new int[0];
       return codeLength;

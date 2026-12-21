@@ -129,6 +129,10 @@ public class BerBitString implements Serializable, BerType {
     BerLength length = new BerLength();
     codeLength += length.decode(is);
 
+    if (length.val < 1) {
+      throw new IOException("Decoded length of BerBitString is not correct");
+    }
+
     value = new byte[length.val - 1];
 
     int unusedBits = is.read();
